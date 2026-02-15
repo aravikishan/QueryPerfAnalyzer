@@ -1,0 +1,44 @@
+{
+  "queries": [
+    {
+      "sql": "SELECT * FROM users",
+      "description": "Classic SELECT * anti-pattern, no WHERE, no LIMIT"
+    },
+    {
+      "sql": "SELECT * FROM orders, products WHERE orders.product_id = products.id",
+      "description": "Implicit join using comma syntax"
+    },
+    {
+      "sql": "SELECT * FROM customers WHERE name LIKE '%john%'",
+      "description": "Leading wildcard prevents index usage"
+    },
+    {
+      "sql": "SELECT * FROM orders WHERE customer_id IN (SELECT id FROM customers WHERE region = 'US')",
+      "description": "Subquery in WHERE could be a JOIN"
+    },
+    {
+      "sql": "SELECT * FROM events WHERE type = 'click' OR type = 'view' OR type = 'scroll' OR type = 'submit'",
+      "description": "OR chain replaceable with IN clause"
+    },
+    {
+      "sql": "SELECT id, email FROM users WHERE active = 1 AND created_at > '2024-01-01' ORDER BY created_at DESC LIMIT 50",
+      "description": "Well-optimized query example"
+    },
+    {
+      "sql": "DELETE FROM temp_logs",
+      "description": "DELETE without WHERE affects all rows"
+    },
+    {
+      "sql": "SELECT * FROM orders WHERE CAST(created_at AS DATE) = '2024-06-15'",
+      "description": "Function on column prevents index usage"
+    },
+    {
+      "sql": "SELECT DISTINCT * FROM employees, departments, salaries",
+      "description": "Cartesian join with DISTINCT - worst case scenario"
+    },
+    {
+      "sql": "SELECT o.id, o.total, c.name FROM orders o JOIN customers c ON o.customer_id = c.id WHERE c.region = 'EU' AND o.status = 'shipped' ORDER BY o.created_at DESC LIMIT 100",
+      "description": "Good query with proper JOINs and LIMIT"
+    }
+  ]
+}
