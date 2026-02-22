@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QueryPerfAnalyzer</title>
+    <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+    <header class="top-bar">
+        <div class="logo">
+            <span class="logo-icon">&#9881;</span>
+            <h1>QueryPerfAnalyzer</h1>
+        </div>
+        <nav class="main-nav">
+            <button class="nav-btn active" data-view="analyze">Analyze</button>
+            <button class="nav-btn" data-view="dashboard">Dashboard</button>
+            <button class="nav-btn" data-view="history">History</button>
+        </nav>
+    </header>
+
+    <main id="app-root">
+        <!-- Analyze View -->
+        <section id="view-analyze" class="view active">
+            <div class="analyze-container">
+                <div class="editor-panel">
+                    <div class="panel-header">
+                        <h2>SQL Query</h2>
+                        <div class="editor-actions">
+                            <button id="btn-sample" class="btn btn-secondary">Load Sample</button>
+                            <button id="btn-clear" class="btn btn-secondary">Clear</button>
+                            <button id="btn-analyze" class="btn btn-primary">Analyze Query</button>
+                        </div>
+                    </div>
+                    <div class="editor-wrapper">
+                        <div class="line-numbers" id="line-numbers"></div>
+                        <textarea id="sql-input" spellcheck="false"
+                            placeholder="Paste your SQL query here..."></textarea>
+                    </div>
+                </div>
+
+                <div id="results-panel" class="results-panel hidden">
+                    <div class="score-header" id="score-header">
+                        <div class="score-circle" id="score-circle">
+                            <span class="score-value" id="score-value">--</span>
+                            <span class="score-label">Score</span>
+                        </div>
+                        <div class="score-meta">
+                            <span class="grade-badge" id="grade-badge">-</span>
+                            <p class="assessment" id="assessment-text"></p>
+                        </div>
+                    </div>
+
+                    <div class="result-tabs">
+                        <button class="tab-btn active" data-tab="findings">Findings</button>
+                        <button class="tab-btn" data-tab="explain">EXPLAIN Plan</button>
+                        <button class="tab-btn" data-tab="tips">Optimization Tips</button>
+                    </div>
+
+                    <div class="tab-content" id="tab-findings">
+                        <div id="findings-list" class="findings-list"></div>
+                    </div>
+                    <div class="tab-content hidden" id="tab-explain">
+                        <div id="explain-output" class="explain-output"></div>
+                    </div>
+                    <div class="tab-content hidden" id="tab-tips">
+                        <div id="tips-list" class="tips-list"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard View -->
+        <section id="view-dashboard" class="view hidden">
+            <div class="dashboard-grid">
+                <div class="stat-card" id="stat-total-queries">
+                    <span class="stat-value">0</span>
+                    <span class="stat-label">Queries Analyzed</span>
+                </div>
+                <div class="stat-card" id="stat-avg-score">
+                    <span class="stat-value">0</span>
+                    <span class="stat-label">Avg Score</span>
+                </div>
+                <div class="stat-card" id="stat-total-findings">
+                    <span class="stat-value">0</span>
+                    <span class="stat-label">Issues Found</span>
+                </div>
+                <div class="stat-card" id="stat-total-tips">
+                    <span class="stat-value">0</span>
+                    <span class="stat-label">Tips Generated</span>
+                </div>
+            </div>
+            <div class="dashboard-panels">
+                <div class="chart-panel">
+                    <h3>Common Issues</h3>
+                    <div id="issues-chart" class="bar-chart"></div>
+                </div>
+                <div class="chart-panel">
+                    <h3>Score Distribution</h3>
+                    <div id="score-dist-chart" class="bar-chart"></div>
+                </div>
+            </div>
+            <div class="recent-panel">
+                <h3>Recent Analyses</h3>
+                <div id="recent-list" class="recent-list"></div>
+            </div>
+        </section>
+
+        <!-- History View -->
+        <section id="view-history" class="view hidden">
+            <div class="history-header">
+                <h2>Analysis History</h2>
+                <div class="pagination" id="pagination"></div>
+            </div>
+            <div id="history-list" class="history-list"></div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>QueryPerfAnalyzer &mdash; SQL Performance Analysis Tool</p>
+    </footer>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
