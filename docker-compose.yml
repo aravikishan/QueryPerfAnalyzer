@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+  query-perf-analyzer:
+    build: .
+    ports:
+      - "8024:8024"
+    environment:
+      - QPA_PORT=8024
+      - QPA_DEBUG=false
+    volumes:
+      - app-data:/app/instance
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8024/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  app-data:
